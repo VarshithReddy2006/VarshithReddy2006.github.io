@@ -192,11 +192,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
                   {!imgError ? (
                     <img
                       src={portfolioData.aboutPortraitPath || '/images/varshith-about.jpg'}
-                      alt="Shavva Varshith Reddy standing on a wet street at sunset wearing a muted purple shirt and glasses"
+                      alt="Shavva Varshith Reddy wearing a dark navy button-down shirt, light beige trousers, and glasses"
                       onError={() => setImgError(true)}
                       className="w-full h-full object-cover object-[50%_18%] transition-transform duration-700 ease-out hover:scale-[1.02]"
                       loading="lazy"
-                      width={768}
+                      width={570}
                       height={1024}
                     />
                   ) : (
