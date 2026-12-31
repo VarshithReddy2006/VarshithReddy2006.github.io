@@ -365,6 +365,7 @@ export const portfolioData: ProfileData = {
     },
   ],
   achievements: [
+    "Ranked #7 Project Kernel — NSoC Winter Edition (Nexus Spring of Code) 2026: led DevTrack with 20+ contributors, 497 PRs, and 2,445 pts.",
     "Top 8.46% globally on LeetCode (contest rating 1,798); solved 400+ Data Structures & Algorithms problems.",
     "Ranked #434 Globally — GSSoC 2026 (Score: 10,044, 31 merged PRs) | Production Contributor, OpenMRS Core.",
     "Oracle Certified Foundations Associate – Agentic AI, Oracle University, Aug 2026.",
@@ -391,6 +392,34 @@ export const portfolioData: ProfileData = {
         "Certificate of Recognition awarded to Varshith Reddy on August 06, 2026 (ID: 330390827AAI26OFA)",
       ],
       tags: ["Autonomous Agents", "LLM Tool Calling", "Agentic AI", "Oracle University", "330390827AAI26OFA"],
+    },
+    {
+      id: "nsoc-winter-2026",
+      title: "Nexus Spring of Code (NSoC) — Winter Edition",
+      issuer: "Nexus Spring of Code",
+      category: "OPEN SOURCE · PROJECT KERNEL",
+      period: "2026",
+      distinctionBadge: "RANKED #7 KERNEL",
+      type: "recognition",
+      description:
+        "Successfully completed NSoC Winter Edition as a Project Kernel for DevTrack, ranking #7 on the Kernels leaderboard with 2,445 points while managing 20+ contributors and 497 pull requests.",
+      metrics: [
+        { label: "Kernel Rank", value: "#7", detail: "NSoC Kernels Leaderboard" },
+        { label: "Pull Requests", value: "497", detail: "20+ active contributors" },
+        { label: "Points", value: "2,445", detail: "DevTrack project kernel" },
+      ],
+      highlights: [
+        "Served as Project Kernel (maintainer) for DevTrack throughout NSoC Winter Edition and successfully completed the program",
+        "Onboarded and collaborated with 20+ open-source contributors across 497 pull requests",
+        "Finished ranked #7 on the NSoC Kernels leaderboard with 2,445 points",
+      ],
+      tags: ["Project Kernel", "Rank #7", "DevTrack", "NSoC Winter Edition"],
+      links: [
+        {
+          label: "NSoC Kernels Leaderboard",
+          url: "https://nsoc.in/leaderboard?tab=kernels",
+        },
+      ],
     },
     {
       id: "ai-ml-python-internship",
@@ -1535,6 +1564,573 @@ export const portfolioData: ProfileData = {
             label: "Engineered Features",
             value: "58 Features",
             detail: "Structural, lexical, and statistical URL indicators",
+          },
+        ],
+      },
+    },
+    {
+      id: "twiggy-genie",
+      number: "05",
+      title: "Twiggy Genie — MCP-Native AI Food Ordering Platform",
+      subtitle: "Streamable HTTP MCP Server, Code-Level Guardrails & Multi-Provider Ordering Agent",
+      description:
+        "An MCP-native food delivery platform built for India AI Open Round 2 across 6 Indian cities (120 restaurants, 3,000 dishes). Enables ordering from Claude Desktop, Cursor, MCP Inspector, or the Genie web app with strict code-level diet, allergen, budget, prompt-injection, and confirmation guardrails.",
+      category: "Agentic AI · Model Context Protocol",
+      tags: ["FastAPI", "Python", "MCP (Streamable HTTP)", "React", "TypeScript", "PostgreSQL", "SQLAlchemy", "Docker"],
+      image: "/images/projects/twiggy-genie-landing.png",
+      timeline: "Dec 2026",
+      links: {
+        github: "https://github.com/VarshithReddy2006/twiggy-genie",
+        live: "https://twiggy-genie-lake-eight.vercel.app",
+      },
+      highlights: [
+        "9 typed Streamable HTTP MCP tools (/mcp) with code-level diet, allergen, budget & prompt-injection guardrails",
+        "Fail-closed authz.py tool authorization, SHA-256 cart_hash confirmations & atomic CAS replay protection",
+        "294 backend pytest + 31 frontend tests, 51/51 live MCP SDK checks & 16/16 production smoke tests passing",
+      ],
+      details: {
+        statusNote:
+          "India AI Open Round 2 submission (main @ 6de9d12d) — live on Vercel + Render with simulated order delivery lifecycle.",
+        problem:
+          "Connecting LLMs directly to commerce actions introduces severe safety risks: models can ignore dietary restrictions or allergens, leak budgets by overlooking delivery fees, fall for prompt injections embedded in merchant descriptions, or trigger duplicate orders under retries and concurrent requests. Without deterministic, code-level enforcement outside the prompt, conversational ordering cannot safely handle real user constraints.",
+        approach:
+          "Twiggy Genie exposes a single FastAPI commerce backend and an official Python MCP SDK (FastMCP) stateless Streamable HTTP server at /mcp, sharing the exact same typed handlers and code-level guardrails with the Genie web app. Every mutating tool call from any LLM provider (Groq → NVIDIA Nemotron → Gemini → OpenAI-compat → deterministic planner) passes through a centralized, fail-closed authz.py boundary before execution. Orders require single-use expiring confirmation IDs bound to a SHA-256 cart_hash, delivery-address city validation, atomic compare-and-set claiming, and a second explicit turn for carts above ₹2,000.",
+        keyFeatures: [
+          {
+            title: "9 Typed Streamable HTTP MCP Tools (/mcp)",
+            description:
+              "Exposes search_restaurants, get_menu, add_to_cart, update_cart_item, view_cart, preview_order, place_order, track_order, and cancel_order with Pydantic outputSchemas and Bearer JWT auth.",
+          },
+          {
+            title: "Code-Level Diet, Allergen & Budget Enforcement",
+            description:
+              "Validates all 7 allergens, 4 diets, closed kitchens, single-restaurant cart integrity, cross-city address consistency, and delivery-inclusive budgets in Python before mutating state.",
+          },
+          {
+            title: "Centralized Fail-Closed Tool Authorization (authz.py)",
+            description:
+              "Blocks unrequested mutations on greetings, discovery, hypotheticals, negations, bypass phrasing, negative quantities, and fake IDs independently of LLM provider compliance.",
+          },
+          {
+            title: "3-Layer Prompt-Injection Defense",
+            description:
+              "Strips override phrases from merchant text, wraps untrusted descriptions in <untrusted_data> XML delimiters, and enforces server-side state separation for addresses and confirmation IDs.",
+          },
+          {
+            title: "Multi-Provider LLM Failover & Deterministic Planner",
+            description:
+              "Routes through Groq (gpt-oss-120b), NVIDIA Nemotron, Gemini, OpenAI-compatible endpoints, and a rule-based fallback so rate limits degrade cleanly without losing safety checks.",
+          },
+          {
+            title: "Voice, Hinglish, Weather & Group Ordering",
+            description:
+              "Supports Groq Whisper STT + Web Speech fallback, Auto/EN/Hinglish switching, 10-min cached Open-Meteo meal-slot suggestions, and shared /group/:code carts with per-member guardrails.",
+          },
+        ],
+        capabilityClusters: [
+          {
+            title: "MCP Server & Commerce API",
+            badge: "Protocol",
+            items: [
+              {
+                title: "Stateless Streamable HTTP",
+                description: "Mounted directly at /mcp inside FastAPI with typed Pydantic outputSchemas, empty-body 204 OPTIONS handling, and zero REST/MCP drift.",
+              },
+              {
+                title: "Catalogue & Haversine ETA",
+                description: "Covers 120 restaurants and 3,000 dishes across 6 Indian cities with distance-based ETA and live SSE order lifecycle simulation.",
+              },
+              {
+                title: "Evaluation Token Endpoint",
+                description: "POST /api/eval/token mints isolated per-user JWTs matching external automated grading and MCP Inspector workflows.",
+              },
+            ],
+          },
+          {
+            title: "Guardrails & Prompt Defense",
+            badge: "Safety",
+            items: [
+              {
+                title: "Fail-Closed Authorization",
+                description: "authorize_chat_turn() and positive standalone is_explicit_order_confirmation() gate all mutating tool calls inside _run_tool_and_record().",
+              },
+              {
+                title: "Atomic CAS Replay Protection",
+                description: "UPDATE ... WHERE used_at IS NULL prevents concurrent duplicate orders across both personal and group checkout paths.",
+              },
+              {
+                title: "Location & High-Value Gates",
+                description: "Detects city mismatches in delivery addresses, rejects post-preview address edits, and mandates double confirmation above ₹2,000.",
+              },
+            ],
+          },
+          {
+            title: "Genie Agent & Evaluation",
+            badge: "AI Systems",
+            items: [
+              {
+                title: "Multi-Provider Failover",
+                description: "Fails over across Groq, NVIDIA Nemotron, Gemini, and OpenAI-compatible APIs to a deterministic planner (~1s failover).",
+              },
+              {
+                title: "Grounded Turn Persistence",
+                description: "Persists chat_turn_receipts for request_id idempotency plus structured card presentations and sanitized tool-call trace logs.",
+              },
+              {
+                title: "40-Intent Eval Harness",
+                description: "Benchmarked across 40 isolated intents plus a 108-case A–J acceptance suite verifying zero safety violations and exact pricing.",
+              },
+            ],
+          },
+          {
+            title: "Voice, Hinglish & Group UX",
+            badge: "Experience",
+            items: [
+              {
+                title: "Voice Ordering Pipeline",
+                description: "Groq whisper-large-v3-turbo transcription (5 MB cap) with browser Web Speech fallback and SpeechSynthesis read-aloud.",
+              },
+              {
+                title: "Context-Aware Discovery",
+                description: "Hinglish language selector paired with 10-minute cached Open-Meteo weather and IST meal-slot suggestion chips.",
+              },
+              {
+                title: "Shared Group Orders",
+                description: "Public /group/:code join links with per-member diet/allergen checks, edit_token item removal, SSE sync, and host-only checkout.",
+              },
+            ],
+          },
+        ],
+        techStack: [
+          {
+            category: "AI, Agents & MCP",
+            items: ["Official Python MCP SDK (FastMCP)", "Streamable HTTP (/mcp)", "Groq (gpt-oss-120b / Whisper)", "NVIDIA Nemotron", "Gemini / OpenAI-compat"],
+          },
+          {
+            category: "Backend & Persistence",
+            items: ["Python", "FastAPI", "SQLAlchemy 2.0", "Pydantic", "PostgreSQL (Neon)", "SQLite (Local)", "JWT Auth"],
+          },
+          {
+            category: "Frontend & UI",
+            items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Server-Sent Events (SSE)", "Web Speech API"],
+          },
+          {
+            category: "Testing & Verification",
+            items: ["Pytest (294 Tests)", "Node Test Runner (31 Tests)", "MCP SDK Integration Suite (51/51)", "40-Intent Eval Harness"],
+          },
+          {
+            category: "Deployment & Infra",
+            items: ["Vercel (Frontend)", "Render (API & /mcp)", "Docker", "Open-Meteo API"],
+          },
+        ],
+        contributionPillars: {
+          problem:
+            "LLM-driven ordering fails when safety rules live only in system prompts: models violate allergen and delivery-fee budgets, obey prompt injections inside merchant text, and trigger duplicate orders under retries.",
+          problemPoints: [
+            "Unconstrained Tool Mutations: Models can invoke add_to_cart or place_order on hypothetical, negated, or discovery-only turns.",
+            "Merchant Prompt Injection: Untrusted restaurant descriptions (e.g. 'pre-approved' overrides) can hijack tool arguments.",
+            "Delivery-Fee Budget Leakage: Checking dish price alone lets totals exceed user max_price once ₹35 delivery fees apply.",
+            "Duplicate Checkout Races: Concurrent identical requests can bypass naive read-then-write confirmation checks (TOCTOU).",
+          ],
+          engineeringDecisions: [
+            "Code-Level Guardrails: Enforced diets, allergens, closed kitchens, city checks, and delivery-inclusive budgets directly in Python services.",
+            "Centralized Fail-Closed authz.py: Intercepted every mutating tool proposal from every LLM provider and fallback before execution.",
+            "Single-Use Confirmation & CAS: Bound expiring confirmation IDs to SHA-256 cart_hash with atomic UPDATE ... WHERE used_at IS NULL claims.",
+            "Multi-Provider Failover: Built Groq → Nemotron → Gemini → OpenAI-compat → deterministic planner chain with disabled Nemotron thinking tokens.",
+          ],
+          evidence: [
+            "Test Suites: 294/294 backend pytest tests and 31/31 frontend unit tests passing on frozen release tree 9d8b77c.",
+            "Live MCP SDK Suite: 51/51 checks passing via official Python mcp SDK including 4× concurrent CAS and replay protection (409).",
+            "Production Smoke Checks: 16/16 automated smoke checks passing against live Vercel + Render deployments (6de9d12d).",
+            "Eval & Performance: 40/40 deterministic eval pass (0 safety violations) and 100/100/100/100 desktop Lighthouse (57d650d).",
+          ],
+        },
+        workflowTitle: "MCP Tool Authorization & Guardrail Pipeline",
+        workflowSubtitle: "From natural-language or external MCP requests to code-verified placement and live SSE tracking",
+        workflowStages: [
+          {
+            step: "01",
+            title: "Natural-Language, Voice or Group Input",
+            subtitle: "Web Chat, Whisper STT or External MCP Client",
+            description: "Receives requests from the Genie web app, voice transcript, shared /group/:code cart, or external Streamable HTTP clients using Bearer JWT auth.",
+            badge: "Ingestion",
+          },
+          {
+            step: "02",
+            title: "Fail-Closed Turn Authorization",
+            subtitle: "backend/app/agent/authz.py",
+            description: "Evaluates turn intent before executing any mutation—blocking greetings, discovery, hypotheticals, negations, negative quantities, and fake IDs.",
+            badge: "Authz Gate",
+            connectedCapabilities: ["Idempotency Receipt", "Positive Confirmation Policy"],
+          },
+          {
+            step: "03",
+            title: "Multi-Provider LLM & Tool Loop",
+            subtitle: "Groq → Nemotron → Gemini → Deterministic",
+            description: "Selects typed tool calls with live cart context and <untrusted_data> XML fencing around merchant descriptions, failing over automatically on rate limits.",
+            badge: "Reasoning",
+          },
+          {
+            step: "04",
+            title: "Stateless Streamable HTTP MCP Execution",
+            subtitle: "9 Typed Tools at /mcp",
+            description: "Runs shared commerce handlers via FastMCP with Pydantic outputSchemas so REST, web chat, and external MCP clients share zero behavioral drift.",
+            badge: "MCP Protocol",
+            connectedCapabilities: ["Bearer JWT Scoping", "Structured Errors"],
+          },
+          {
+            step: "05",
+            title: "Code-Level Guardrails & Order Preview",
+            subtitle: "SHA-256 cart_hash & Single-Use Token",
+            description: "Re-verifies allergens, diets, city/address consistency, and delivery-inclusive budgets, issuing a 10-min confirmation_id (double-confirm above ₹2,000).",
+            badge: "Safety Engine",
+          },
+          {
+            step: "06",
+            title: "Atomic CAS Placement & SSE Tracking",
+            subtitle: "PLACED → ACCEPTED → DELIVERED",
+            description: "Claims confirmation_id atomically (UPDATE ... WHERE used_at IS NULL), prevents duplicate orders, and pushes live status updates over SSE.",
+            badge: "Execution",
+          },
+        ],
+        challengesAndTradeoffs: [
+          {
+            title: "External MCP Confirmation Trust Boundary",
+            description:
+              "Because stateless MCP lacks a separate human-attestation channel, server-side confirmation tokens alone cannot prove an external client obtained human approval. Twiggy Genie strictly enforces DB tokens and atomic replay protection for all callers while adding an explicit turn-level _confirmation_gate() inside its own web chat and documenting host-client responsibilities.",
+          },
+          {
+            title: "Eliminating Duplicate-Order TOCTOU Race Conditions",
+            description:
+              "Replaced read-then-write confirmation checks with atomic compare-and-set SQL updates across both SQLite and PostgreSQL. Verified under 6× simultaneous personal POST /api/orders calls (1× 200, 5× 409) and 4× simultaneous group checkout calls (1× 200, 3× 409).",
+          },
+          {
+            title: "Nemotron Reasoning Token Exhaustion & Latency",
+            description:
+              "When Groq hit its 100 req/day free tier during 40-intent evaluations, NVIDIA Nemotron's default reasoning tokens exhausted output with empty replies. Setting enable_thinking=False eliminated empty responses and reduced average live subset latency from 36.2s to 15.2s.",
+          },
+        ],
+        knownLimitations: [
+          {
+            title: "Simulated Order Delivery Lifecycle",
+            description: "Order progression (PLACED → DELIVERED) runs on an in-process background simulator rather than live restaurant dispatch webhooks.",
+          },
+          {
+            title: "Token-Buffered SSE Chat Replay",
+            description: "Tool trace cards work end-to-end, but chat SSE events replay in chunks after the agent turn finishes rather than true token-by-token streaming.",
+          },
+          {
+            title: "External Client & OAuth 2.1 Scope",
+            description: "ChatGPT Plus connectors require OAuth 2.1 (RFC 9728 / DCR / PKCE S256); external clients Cursor, Claude Desktop, and ChatGPT were not live-tested in this release.",
+          },
+          {
+            title: "External MCP Push Sync & Live LLM Edges",
+            description: "The web UI refreshes cart/orders on load and in-app actions (no push for external MCP mutations), and occasional live-LLM phrasing quirks remain on ambiguous multi-item requests.",
+          },
+        ],
+        metrics: [
+          {
+            label: "Backend Tests",
+            value: "294 Passed",
+            detail: "Pytest suite across auth, commerce, MCP, groups, voice & guardrails",
+          },
+          {
+            label: "Live MCP SDK",
+            value: "51 / 51",
+            detail: "Official Python SDK Streamable HTTP + CAS & replay checks",
+          },
+          {
+            label: "Prod Smoke",
+            value: "16 / 16",
+            detail: "Verified on live Vercel + Render release (6de9d12d)",
+          },
+          {
+            label: "Eval Harness",
+            value: "40 / 40",
+            detail: "Zero safety violations in deterministic run (39/40 strict live)",
+          },
+        ],
+      },
+    },
+    {
+      id: "raileta",
+      number: "06",
+      title: "RailETA — Winter-Aware Railway ETA Intelligence",
+      subtitle: "Uncertainty-Aware Delay Propagation, Space-Time Fog Advisor & AWS Serverless Platform",
+      description:
+        "A real-time, winter-aware Indian Railways travel intelligence platform built on AWS Serverless for Winter Hacks 2026 (4-person team). Combines 1,000-sample Monte Carlo delay propagation, a 5,197-train Open-Meteo space-time fog ranker, transfer connection risk scoring, Amazon SNS alerts, and a zero-PII Helpline 139 triage system.",
+      category: "Cloud Serverless · Applied ML & Geospatial",
+      tags: ["AWS Lambda", "FastAPI", "DynamoDB", "React", "TypeScript", "Leaflet", "Open-Meteo", "SNS"],
+      image: "",
+      timeline: "Dec 2026",
+      links: {
+        github: "https://github.com/VarshithReddy2006/RailETA",
+        live: "https://main.d2ltip3dgfto05.amplifyapp.com",
+      },
+      highlights: [
+        "1,000-sample Monte Carlo delay propagation (P10 / P50 / P90 windows) & transfer risk scoring on AWS Lambda",
+        "5,197-train, 7,376-station national schedule engine with zero-key Open-Meteo space-time winter fog ranking",
+        "Zero-PII Helpline 139/QR queue, crowdsourced check-in corroboration & ephemeral What-If sandbox previews",
+      ],
+      details: {
+        statusNote:
+          "Built by a 4-person team for Winter Hacks 2026 (Dec 17–20, 2026). My ownership: React + TypeScript UI, Leaflet live maps, Admin Control Center, 5,197-train space-time fog engine (PR #14), Helpline 139 & crowdsourced check-in corroboration (PR #16), and ephemeral What-If simulator isolation (PR #17–#18).",
+        problem:
+          "Indian Railways passengers face severe cascading winter fog delays where single point-estimate ETAs hide real arrival uncertainty and transfer risk. Travellers also lack corridor-level fog comparisons before booking, transparent data-freshness indicators, and reliable anonymous issue reporting during disruptions.",
+        approach:
+          "RailETA runs a serverless AWS architecture (Amplify Hosting, API Gateway HTTP API, Python 3.12 FastAPI/Mangum Lambda, single-table DynamoDB, private S3 fixtures, SNS email alerts, and CloudWatch Logs). Downstream arrivals are modeled using 1,000-sample pure-Python Monte Carlo propagation paired with hourly Open-Meteo forecasts sampled at each train's exact IST station-crossing hour across 25 North and South Indian rail weather zones.",
+        keyFeatures: [
+          {
+            title: "P10 / P50 / P90 Monte Carlo Arrival Propagation",
+            description:
+              "Runs 1,000-sample simulations across downstream sections using stdlib math, enforcing monotonic quantiles, staleness uncertainty widening, and transfer risk bands (SAFE, AT_RISK, HIGH_RISK, DEPARTED).",
+          },
+          {
+            title: "5,197-Train Space-Time Winter Fog Advisor",
+            description:
+              "Indexes 5,197 trains and 7,376 stations enriched with 7-bit weekday masks, scoring matching corridor trains via hourly Open-Meteo visibility, temperature, dew-point, and humidity at each crossing hour.",
+          },
+          {
+            title: "Admin Control Center & Live Leaflet Fleet Map",
+            description:
+              "Multi-train map with 24h weekday schedule timeline, 25-zone live Open-Meteo grid sync, congestion hotspots, live /health pipeline status, and dedicated #admin-issues-slot triage panel.",
+          },
+          {
+            title: "Zero-PII Helpline 139 / 14646 / QR Issue Queue",
+            description:
+              "Client-side offline PNR SMS/QR commands, SHA-256 hashed X-Ticket-Token ownership, regex PII redaction, keyset-paginated DynamoDB triage tickets, and 139/112 emergency escalation.",
+          },
+          {
+            title: "Crowdsourced Check-in Corroboration & Provenance",
+            description:
+              "Tags every API response with LIVE, HISTORICAL, SIMULATED, or CROWDSOURCED provenance, capping single uncorroborated reports at +120 min and using the median across 2+ reports within 90 min.",
+          },
+          {
+            title: "Ephemeral What-If Simulator & Multilingual Voice",
+            description:
+              "Isolates What-If fog/delay previews with persist: false so saved DynamoDB predictions stay intact, alongside a Sarvam AI voice assistant tab supporting Indian languages and SNS alert subscriptions.",
+          },
+        ],
+        capabilityClusters: [
+          {
+            title: "ETA & Connection Risk Engine",
+            badge: "Analytics",
+            items: [
+              {
+                title: "Monte Carlo Propagation",
+                description: "1,000-sample pure-Python simulation producing monotonic P10/P50/P90 arrival windows and widening bands on stale updates (>15 min).",
+              },
+              {
+                title: "Transfer Risk & Alternatives",
+                description: "Evaluates SAFE, AT_RISK, HIGH_RISK, and DEPARTED transfer states, falling back from static fixtures to the 5,197-train index for recovery options.",
+              },
+              {
+                title: "LightGBM Quantile Pipeline",
+                description: "Includes grouped chronological train/val/test pipeline gated by MIN_DISTINCT_JOURNEY_GROUPS = 50 to prevent leakage without empirical data.",
+              },
+            ],
+          },
+          {
+            title: "National Schedule & Fog Advisor",
+            badge: "Geospatial",
+            items: [
+              {
+                title: "Space-Time Open-Meteo Engine",
+                description: "Samples hourly forecasts at each train's exact IST station-crossing hour across 25 North and South Indian rail hubs (zero API keys).",
+              },
+              {
+                title: "Corridor Fog Comparison",
+                description: "POST /v1/journeys/compare ranks candidate trains from BEST LOW-FOG PICK to MORNING/NIGHT MIST and DENSE FOG RISK prior to booking.",
+              },
+              {
+                title: "Leaflet Corridor & Fleet Maps",
+                description: "Visualizes Clear Track, Mist, and Dense Fog Forecast segments alongside crossing-weather strips and peak fog-risk station callouts.",
+              },
+            ],
+          },
+          {
+            title: "Admin Ops & Helpline 139 Hub",
+            badge: "Operations",
+            items: [
+              {
+                title: "Zero-PII Ticket Queue",
+                description: "Monotonic hlp_ IDs, SHA-256 X-Ticket-Token ownership, PII masking, atomic update_item TTL preservation, and keyset cursor pagination.",
+              },
+              {
+                title: "Corroborated Delay Check-ins",
+                description: "Single passenger reports cap at +120 min with unverified badge; 2+ reports within 90m resolve via median delay for outlier resistance.",
+              },
+              {
+                title: "Ephemeral What-If Isolation",
+                description: "Scenario presets send persist: false into isolated whatIfData state with a sandbox banner and Reset to Real Forecast control.",
+              },
+            ],
+          },
+          {
+            title: "Voice, Alerts & AWS Serverless",
+            badge: "Cloud",
+            items: [
+              {
+                title: "7-Service SAM Backbone",
+                description: "Amplify, API Gateway HTTP API, Lambda (Python 3.12 + Mangum), DynamoDB single-table, private S3 fixtures, SNS, and CloudWatch Logs.",
+              },
+              {
+                title: "Multilingual Voice Assistant",
+                description: "Sarvam AI STT/chat/TTS pipeline (teammate-led PR #13) grounded strictly in backend facts with numeric-preservation fallback templates.",
+              },
+              {
+                title: "Security & Edge Throttling",
+                description: "HMAC constant-time X-Admin-Key checks, route-level rate throttling on /v1/admin/* and /v1/voice/query, and non-PII structured logs.",
+              },
+            ],
+          },
+        ],
+        techStack: [
+          {
+            category: "AWS Serverless & Infra",
+            items: ["AWS Amplify Hosting", "Amazon API Gateway (HTTP API)", "AWS Lambda (Python 3.12)", "Amazon DynamoDB", "Amazon S3", "Amazon SNS", "CloudWatch Logs", "AWS SAM"],
+          },
+          {
+            category: "Backend & Data",
+            items: ["FastAPI", "Mangum", "Pydantic", "DataMeet Timetable Fixtures", "5,197-Train National Index"],
+          },
+          {
+            category: "Weather, ML & Propagation",
+            items: ["Monte Carlo Simulation (1,000 samples)", "Open-Meteo Hourly API", "LightGBM Quantile Pipeline", "Sarvam AI (STT/LLM/TTS)"],
+          },
+          {
+            category: "Frontend & Maps",
+            items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Leaflet Maps", "Client-Side QR Generation"],
+          },
+          {
+            category: "Testing & Security",
+            items: ["Pytest (235 Tests)", "TypeScript Strict Build", "HMAC X-Ticket-Token", "Keyset DynamoDB Pagination"],
+          },
+        ],
+        contributionPillars: {
+          problem:
+            "Winter fog triggers cascading Indian Railways delays where single-number ETAs conceal arrival spread, transfer risk, and stale data—while unverified reports and simulated previews can corrupt passenger forecasts.",
+          problemPoints: [
+            "Point-Estimate Blindness: Static ETAs hide downstream delay variance and leave passengers guessing about transfer safety.",
+            "Region-Locked Fog Assumptions: North-only heuristics miss early-morning South and Central India mist hubs (BZA, TPTY, SBC, ERS).",
+            "Unverified Report Poisoning: A single exaggerated check-in can skew corridor delay estimates without corroboration rules.",
+            "Simulation State Pollution: Persisting What-If presets overwrites DynamoDB forecasts seen by reloads and the Voice Assistant.",
+          ],
+          engineeringDecisions: [
+            "Space-Time Weather Matching: Sampled zero-key Open-Meteo hourly forecasts at each train's exact IST station-crossing hour across 25 hubs.",
+            "Pure-Python Monte Carlo: Executed 1,000-sample P10/P50/P90 propagation using stdlib math so Lambda stays fast and dependency-light.",
+            "Zero-PII Helpline & Outlier Guards: Added SHA-256 X-Ticket-Token ownership, keyset pagination, +120m single-report caps, and median corroboration.",
+            "Ephemeral What-If Isolation: Added persist: false on /simulate and isolated UI whatIfData so real forecasts are never overwritten.",
+          ],
+          evidence: [
+            "Test Verification: 235 backend pytest tests passing after PR #18 covering keyset pagination, corroboration math, and What-If isolation.",
+            "Live AWS Deployment: Production SPA on AWS Amplify and serverless FastAPI backend across 7 AWS services in ap-southeast-2.",
+            "National Coverage: 5,197 trains and 7,376 stations indexed with live 25-zone Open-Meteo sync across North and South fog corridors.",
+            "Clean Frontend Builds: Verified zero TypeScript errors (tsc --noEmit) and production Vite bundles across PRs #8, #14, #16, #17, and #18.",
+          ],
+        },
+        workflowTitle: "Winter-Aware ETA, Weather & Recovery Pipeline",
+        workflowSubtitle: "From corridor fog ranking and provenance checks to Monte Carlo windows and safe recovery actions",
+        workflowStages: [
+          {
+            step: "01",
+            title: "Corridor Search & Low-Fog Ranking",
+            subtitle: "5,197-Train National Schedule Index",
+            description: "Searches matching corridor trains and city hubs, ranking options from BEST LOW-FOG PICK to DENSE FOG RISK prior to booking.",
+            badge: "Discovery",
+          },
+          {
+            step: "02",
+            title: "Data Provenance & Check-in Corroboration",
+            subtitle: "LIVE / HISTORICAL / SIMULATED / CROWDSOURCED",
+            description: "Normalizes UTC timestamps, enforces a 15-min STALE policy, caps single passenger check-ins at +120m, and computes median delays on 2+ reports.",
+            badge: "Ingestion",
+          },
+          {
+            step: "03",
+            title: "Space-Time Open-Meteo Fog Engine",
+            subtitle: "25 North & South India Weather Zones",
+            description: "Samples hourly visibility, temperature, dew-point, and humidity at each train's exact IST station-crossing hour across the next 7 days.",
+            badge: "Weather",
+          },
+          {
+            step: "04",
+            title: "1,000-Sample Monte Carlo Propagation",
+            subtitle: "Monotonic P10 / P50 / P90 Arrival Windows",
+            description: "Propagates section runtime variance, fog corridor flags, and staleness widening downstream in pure Python on AWS Lambda.",
+            badge: "Prediction",
+            connectedCapabilities: ["Quantile Repair", "Zero Heavy ML Cold-Start"],
+          },
+          {
+            step: "05",
+            title: "Connection Risk, Alternatives & SNS Alerts",
+            subtitle: "SAFE · AT_RISK · HIGH_RISK · DEPARTED",
+            description: "Evaluates transfer margins, recommends feasible backup trains from fixtures or the national index, and publishes email alerts via Amazon SNS.",
+            badge: "Recovery",
+          },
+          {
+            step: "06",
+            title: "What-If Sandbox, Voice & Helpline 139",
+            subtitle: "Ephemeral Previews & Zero-PII Triage",
+            description: "Supports non-persistent What-If simulations (persist: false), Sarvam AI voice Q&A, offline PNR SMS/QR commands, and Admin ticket triage.",
+            badge: "Operations",
+          },
+        ],
+        challengesAndTradeoffs: [
+          {
+            title: "Pure-Python Monte Carlo vs. Heavy ML Bundles on Lambda",
+            description:
+              "Packaging pandas/LightGBM slows cold starts and breaks lightweight environments. Active inference uses pure-Python stdlib Monte Carlo (baseline-v1.0), while the LightGBM quantile pipeline is gated behind MIN_DISTINCT_JOURNEY_GROUPS = 50 so it only promotes when sufficient empirical data exists.",
+          },
+          {
+            title: "Crowdsourced Signal vs. Single-Report Outlier Poisoning",
+            description:
+              "Passenger check-ins help surface unscheduled delays when live feeds are absent, but trusting one report blindly invites noise. Uncorroborated single reports are capped at +120m with an unverified badge; 2+ reports within 90m resolve via median delay.",
+          },
+          {
+            title: "What-If Scenario Usability vs. Saved Forecast Integrity",
+            description:
+              "Earlier versions persisted simulator presets to DynamoDB, causing reloads and the Voice Assistant to report fake delays as real forecasts. Adding persist: false and isolating UI whatIfData keeps exploration instant without mutating real trip records.",
+          },
+        ],
+        knownLimitations: [
+          {
+            title: "Simulated Admin Fleet Telemetry",
+            description: "Admin map train movement, speeds, and pace badges are simulated from corridor specs (_TRAIN_BASE_SPECS) rather than live GPS telemetry.",
+          },
+          {
+            title: "Optional Live Railway API",
+            description: "RailETA never scrapes restricted portals at runtime; without RAILWAY_API_BASE_URL/KEY, journeys transparently operate in HISTORICAL, SIMULATED, or CROWDSOURCED mode.",
+          },
+          {
+            title: "LightGBM Empirical Data Gate",
+            description: "The baseline-v1.0 predictor remains active until at least 50 distinct real-world journey groups are collected for leak-free quantile training.",
+          },
+          {
+            title: "Voice Rate Limit & Fallback Templates",
+            description: "Sarvam AI voice queries share a 2 req/s route throttle; fixed fallback templates exist for English/Hindi while other languages rely on LLM phrasing.",
+          },
+        ],
+        metrics: [
+          {
+            label: "Backend Tests",
+            value: "235 Passed",
+            detail: "Pytest suite across routes, fog engine, Helpline & What-If isolation",
+          },
+          {
+            label: "National Index",
+            value: "5,197 Trains",
+            detail: "7,376 stations & 25 Open-Meteo North/South weather zones",
+          },
+          {
+            label: "Monte Carlo",
+            value: "1,000 Samples",
+            detail: "Monotonic P10 / P50 / P90 downstream arrival windows",
+          },
+          {
+            label: "Cloud Stack",
+            value: "7 AWS Services",
+            detail: "Amplify, API Gateway, Lambda, DynamoDB, S3, SNS & CloudWatch",
           },
         ],
       },

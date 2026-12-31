@@ -223,6 +223,7 @@ export const AchievementsSection: React.FC = () => {
         {/* ========================================================= */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {supportingMilestones.map((item: MilestoneItem, mIdx: number) => {
+            const shouldSpanFull = supportingMilestones.length % 2 === 1 && mIdx === 0;
             return (
               <motion.article
                 key={item.id}
@@ -234,7 +235,9 @@ export const AchievementsSection: React.FC = () => {
                   duration: shouldReduceMotion ? 0.01 : 0.45,
                   delay: shouldReduceMotion ? 0 : mIdx * 0.08,
                 }}
-                className="bg-white border border-[#E3E0D9] rounded-2xl sm:rounded-3xl p-6 sm:p-7 shadow-editorial hover:border-[#7895B2]/70 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+                className={`bg-white border border-[#E3E0D9] rounded-2xl sm:rounded-3xl p-6 sm:p-7 shadow-editorial hover:border-[#7895B2]/70 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group ${
+                  shouldSpanFull ? 'md:col-span-2' : ''
+                }`}
                 aria-label={item.title}
               >
                 <div>

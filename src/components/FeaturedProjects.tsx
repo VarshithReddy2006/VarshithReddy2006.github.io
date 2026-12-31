@@ -52,7 +52,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mt-4 md:mt-0 text-xs font-mono text-[#737780] flex items-center gap-2"
           >
-            <span>Showing 4 Core Systems</span>
+            <span>Showing {portfolioData.projects.length} Core Systems</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#B9C9D8]" />
             <span>2024 &mdash; Present</span>
           </motion.div>
@@ -74,7 +74,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
         <div className="mt-16 pt-8 border-t border-[#E3E0D9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#737780]">
           <div className="flex items-center gap-2 font-mono">
             <Sparkles className="w-3.5 h-3.5 text-[#7895B2]" />
-            <span>Repository intelligence, trade compliance, developer OS & AI security</span>
+            <span>Repository intelligence, trade compliance, developer OS, AI security, MCP agents & cloud serverless</span>
           </div>
           <span className="font-mono text-[11px] uppercase tracking-wider text-[#737780]">
             Click <strong className="text-[#202124]">View Project Details ↗</strong> for architectural breakdowns

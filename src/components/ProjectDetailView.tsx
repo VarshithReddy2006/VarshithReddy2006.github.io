@@ -31,6 +31,8 @@ const projectCaptions: Record<string, string> = {
   stratify: 'Document Verification Workspace: Layout-aware OCR pipeline, spatial bounding-box field coordinates with confidence scoring (86%–98%), automated invoice-vs-bill-of-lading discrepancy alerts, and operator review triage.',
   devtrack: 'Developer Operations Dashboard: Consolidated DSA problem trajectory charts, sprint roadmap boards, Pomodoro telemetry, and ATS resume scoring.',
   'phishguard-ai': 'PhishGuard workspace: URL risk classification, confidence-aware results, and feedback submission across a local dashboard and browser extension.',
+  'twiggy-genie': 'Twiggy Genie Landing Page: Warm minimal entry to 120 restaurants, 3,000 dishes, and 6 Indian cities backed by Streamable HTTP MCP.',
+  raileta: 'RailETA Platform: Winter-aware Indian Railways ETA uncertainty, space-time fog ranking, and AWS serverless operations.',
 };
 
 export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
@@ -40,6 +42,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
   const [stratifyPreviewTab, setStratifyPreviewTab] = useState<'document' | 'trade'>('document');
+  const [twiggyPreviewTab, setTwiggyPreviewTab] = useState<'landing' | 'workspace'>('landing');
   const [showTechnicalSpecs, setShowTechnicalSpecs] = useState(false);
 
   // Scroll to top on mount or when project changes
@@ -47,6 +50,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setImageError(false);
     setStratifyPreviewTab('document');
+    setTwiggyPreviewTab('landing');
     setShowTechnicalSpecs(false);
   }, [project.id]);
 
@@ -75,6 +79,8 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
   const activeImageSrc =
     project.id === 'stratify' && stratifyPreviewTab === 'trade'
       ? '/images/projects/stratify-trade-intelligence.png'
+      : project.id === 'twiggy-genie' && twiggyPreviewTab === 'workspace'
+      ? '/images/projects/twiggy-genie-app.png'
       : project.image;
 
   const captionText =
@@ -82,6 +88,10 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
       ? stratifyPreviewTab === 'trade'
         ? 'Trade Intelligence Console: Harmonized System (HS) code classification, ad valorem duty calculation, and Incoterm liability risk scoring.'
         : 'Document Verification Workspace: Layout-aware OCR pipeline, spatial bounding-box field coordinates with confidence scoring (86%–98%), automated invoice-vs-bill-of-lading discrepancy alerts, and operator review triage.'
+      : project.id === 'twiggy-genie'
+      ? twiggyPreviewTab === 'workspace'
+        ? 'Genie Ordering Workspace (audit snapshot): Live MCP tool-call trace, single-use confirmation_id preview card, dietary/allergen guardrails, and cart panel. (Subsequent release renamed button to "Review order" and badge to "Catalogue checks passed".)'
+        : 'Twiggy Genie Landing Page: Warm minimal entry to 120 restaurants, 3,000 dishes, and 6 Indian cities backed by Streamable HTTP MCP.'
       : projectCaptions[project.id] || `${project.title} — Architectural & Interface Preview`;
 
   return (
@@ -106,7 +116,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-[#737780]">
-              Project <strong className="text-[#202124] font-semibold">{project.number}</strong> of 04
+              Project <strong className="text-[#202124] font-semibold">{project.number}</strong> of {String(portfolioData.projects.length).padStart(2, '0')}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#E3E0D9]" />
             <span className="text-xs font-mono text-[#7895B2] uppercase font-semibold">
@@ -147,6 +157,18 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E3E0D9] text-[#7895B2] text-[10px] font-mono uppercase tracking-wider font-semibold ml-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                 <span>Applied ML Defense &bull; Local-First</span>
+              </span>
+            )}
+            {project.id === 'twiggy-genie' && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E3E0D9] text-[#7895B2] text-[10px] font-mono uppercase tracking-wider font-semibold ml-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                <span>India AI Open Round 2 &bull; Live Deployed</span>
+              </span>
+            )}
+            {project.id === 'raileta' && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E3E0D9] text-[#7895B2] text-[10px] font-mono uppercase tracking-wider font-semibold ml-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                <span>Winter Hacks 2026 &bull; AWS Serverless</span>
               </span>
             )}
           </div>
@@ -256,6 +278,66 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             </div>
           )}
 
+          {/* Recruiter Quick-Scan Briefing Card for Twiggy Genie */}
+          {project.id === 'twiggy-genie' && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-white border border-[#E3E0D9] shadow-sm font-mono text-xs">
+              <div className="space-y-1">
+                <span className="text-[10px] uppercase tracking-wider text-[#737780] font-semibold block">
+                  Problem Solved
+                </span>
+                <span className="text-[#202124] font-medium font-sans text-xs block leading-snug">
+                  Unsafe LLM ordering, prompt injection in merchant text, budget leaks & duplicate checkout races.
+                </span>
+              </div>
+              <div className="space-y-1 sm:border-l sm:border-[#E3E0D9] sm:pl-3">
+                <span className="text-[10px] uppercase tracking-wider text-[#7895B2] font-semibold block">
+                  Engineering Scope
+                </span>
+                <span className="text-[#202124] font-medium font-sans text-xs block leading-snug">
+                  FastAPI + FastMCP (/mcp, 9 tools), fail-closed authz.py, React UI & 40-intent eval harness.
+                </span>
+              </div>
+              <div className="space-y-1 sm:border-l sm:border-[#E3E0D9] sm:pl-3">
+                <span className="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold block">
+                  Release & Verification
+                </span>
+                <span className="text-[#202124] font-medium font-sans text-xs block leading-snug">
+                  Live on Vercel + Render (6de9d12d) &bull; 294 pytest, 51/51 MCP SDK & 16/16 smoke checks.
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* Recruiter Quick-Scan Briefing Card for RailETA */}
+          {project.id === 'raileta' && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-white border border-[#E3E0D9] shadow-sm font-mono text-xs">
+              <div className="space-y-1">
+                <span className="text-[10px] uppercase tracking-wider text-[#737780] font-semibold block">
+                  Problem Solved
+                </span>
+                <span className="text-[#202124] font-medium font-sans text-xs block leading-snug">
+                  Cascading winter fog delays, missed transfers & uncertainty-blind railway ETAs.
+                </span>
+              </div>
+              <div className="space-y-1 sm:border-l sm:border-[#E3E0D9] sm:pl-3">
+                <span className="text-[10px] uppercase tracking-wider text-[#7895B2] font-semibold block">
+                  Team Role (Winter Hacks)
+                </span>
+                <span className="text-[#202124] font-medium font-sans text-xs block leading-snug">
+                  React/TS UI, Leaflet maps, Admin Center, 5,197-train fog engine & Helpline 139 queue.
+                </span>
+              </div>
+              <div className="space-y-1 sm:border-l sm:border-[#E3E0D9] sm:pl-3">
+                <span className="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold block">
+                  Deployment & Verification
+                </span>
+                <span className="text-[#202124] font-medium font-sans text-xs block leading-snug">
+                  7 AWS services (Amplify, Lambda, DynamoDB, SNS) &bull; 235 backend pytest tests.
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Status Note Banner (e.g. for DevTrack beta candidate) */}
           {project.details?.statusNote && (
             <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 flex items-start gap-3 text-xs sm:text-sm font-sans">
@@ -349,6 +431,45 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                     }`}
                   >
                     02 · Trade Intelligence & Duty Calculator
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Authentic Surface Switcher for Twiggy Genie */}
+            {project.id === 'twiggy-genie' && (
+              <div className="flex items-center justify-between px-5 py-3 bg-[#FAF9F6] border-b border-[#E3E0D9] flex-wrap gap-2 text-xs font-mono">
+                <span className="text-[#737780] uppercase tracking-wider font-semibold text-[11px]">
+                  Verified Interface Surface:
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTwiggyPreviewTab('landing');
+                      setImageError(false);
+                    }}
+                    className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all ${
+                      twiggyPreviewTab === 'landing'
+                        ? 'bg-[#202124] text-[#F5F3EE] shadow-sm'
+                        : 'bg-white text-[#737780] hover:text-[#202124] border border-[#E3E0D9]'
+                    }`}
+                  >
+                    01 · Landing Experience
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTwiggyPreviewTab('workspace');
+                      setImageError(false);
+                    }}
+                    className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all ${
+                      twiggyPreviewTab === 'workspace'
+                        ? 'bg-[#202124] text-[#F5F3EE] shadow-sm'
+                        : 'bg-white text-[#737780] hover:text-[#202124] border border-[#E3E0D9]'
+                    }`}
+                  >
+                    02 · Genie Chat & Order Preview
                   </button>
                 </div>
               </div>
@@ -1847,7 +1968,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relatedProjects.map((rel) => (
               <div
                 key={rel.id}

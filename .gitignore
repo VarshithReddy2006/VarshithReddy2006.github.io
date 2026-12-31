@@ -37,3 +37,15 @@ pnpm-debug.log*
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Extra local files (not part of the portfolio web app)
+/resume_*.html
+/resume_*.pdf
+/DevTrack-*.pdf
+/gdg-certificate-sender/
+/.pytest_cache/
+
+# Local agent / MCP configuration
+/.mcp.json
+/AGENTS.md
+/CLAUDE.md
