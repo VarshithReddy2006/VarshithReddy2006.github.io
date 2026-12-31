@@ -14,6 +14,7 @@ import {
   Download,
 } from 'lucide-react';
 import { portfolioData, MilestoneItem } from '../data/portfolioData';
+import { EASE_EDITORIAL } from '../lib/motion';
 
 export const AchievementsSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -100,6 +101,70 @@ export const AchievementsSection: React.FC = () => {
             <Award className="w-3.5 h-3.5 text-[#7895B2]" />
             <span>Verified Credentials & Track Records</span>
           </motion.div>
+        </div>
+
+        {/* ========================================================= */}
+        {/* Horizontal Milestone Timeline Strip                       */}
+        {/* ========================================================= */}
+        <div
+          className="mb-12 px-2 sm:px-6"
+          aria-label="Key milestones timeline"
+        >
+          <div className="relative">
+            {/* Horizontal connecting line drawing left-to-right (desktop/tablet) */}
+            <div
+              className="hidden sm:block absolute left-8 right-8 top-2 h-px bg-[#E3E0D9]"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: shouldReduceMotion ? 0.01 : 0.9, ease: EASE_EDITORIAL }}
+              className="hidden sm:block absolute left-8 right-8 top-2 h-[1.5px] bg-gradient-to-r from-[#7895B2] via-[#4B6B94] to-[#7895B2] origin-left will-change-transform"
+              aria-hidden="true"
+            />
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4 text-center relative z-10">
+              {[
+                { date: 'Mar 2026', title: 'OpenMRS Core' },
+                { date: 'Jul 2026', title: 'GSSoC #434' },
+                { date: 'Aug 2026', title: 'Oracle Agentic AI' },
+                { date: 'Dec 2026', title: 'NSoC #7 Kernel' },
+              ].map((node, idx) => (
+                <motion.div
+                  key={node.title}
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.01 : 0.4,
+                    delay: shouldReduceMotion ? 0 : 0.14 + idx * 0.12,
+                    ease: EASE_EDITORIAL,
+                  }}
+                  className="flex flex-col items-center gap-2"
+                >
+                  <motion.span
+                    initial={{ scale: shouldReduceMotion ? 1 : 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 380,
+                      damping: 22,
+                      delay: shouldReduceMotion ? 0 : 0.1 + idx * 0.14,
+                    }}
+                    className="w-4 h-4 rounded-full bg-[#4B6B94] ring-4 ring-[#F5F3EE] border border-white shadow-sm"
+                  />
+                  <span className="text-[11px] font-mono text-[#737780] tracking-wide">
+                    {node.date}
+                  </span>
+                  <span className="text-xs sm:text-sm font-sans font-semibold text-[#202124]">
+                    {node.title}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* ========================================================= */}

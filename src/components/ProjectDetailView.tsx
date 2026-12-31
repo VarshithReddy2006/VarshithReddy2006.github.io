@@ -18,6 +18,7 @@ import { AriaArchitectureFlow } from './AriaArchitectureFlow';
 import { AriaPerspectivesGraph } from './AriaPerspectivesGraph';
 import { DevTrackArchitecture } from './DevTrackArchitecture';
 import { PhishGuardArchitecture } from './PhishGuardArchitecture';
+import { MaskTextReveal } from '../lib/motion';
 
 interface ProjectDetailViewProps {
   project: Project;
@@ -173,9 +174,11 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             )}
           </div>
 
-          {/* Large Editorial Title with balanced line-wrapping */}
+          {/* Large Editorial Title with masked baseline reveal */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-normal tracking-tight text-[#202124] leading-[1.12] sm:leading-[1.08] text-balance max-w-4xl">
-            {project.title}
+            <MaskTextReveal immediate delay={0.04}>
+              {project.title}
+            </MaskTextReveal>
           </h1>
 
           {/* Subtitle */}

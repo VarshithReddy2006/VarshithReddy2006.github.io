@@ -178,6 +178,24 @@ export interface SkillCategoryGroup {
   skills: string[];
 }
 
+export interface ResumeSkillRow {
+  label: string;
+  items: string[];
+}
+
+export interface ResumeVariant {
+  id: 'software-engineer' | 'ai-engineer';
+  label: string;
+  shortLabel: string;
+  headline: string;
+  summary: string;
+  pdfPath: string;
+  downloadFilename: string;
+  skills: ResumeSkillRow[];
+  projectIds: string[];
+  achievements: string[];
+}
+
 export interface ProfileData {
   name: string;
   role: string;
@@ -188,6 +206,7 @@ export interface ProfileData {
   portraitPath: string;
   aboutPortraitPath?: string;
   resumePath: string;
+  resumes: ResumeVariant[];
   email: string;
   socials: SocialLink[];
   education: Education;
@@ -208,7 +227,96 @@ export const portfolioData: ProfileData = {
   status: "Available for engineering roles & collaborations",
   portraitPath: "/images/varshith-portrait.webp",
   aboutPortraitPath: "/images/varshith-about.jpg",
-  resumePath: "/resume.pdf",
+  resumePath: "/resume-software-engineer.pdf",
+  resumes: [
+    {
+      id: "software-engineer",
+      label: "Software Engineer",
+      shortLabel: "SWE",
+      headline: "Software Engineer — Backend, Full-Stack & Distributed Systems",
+      summary:
+        "Focused on backend architecture, full-stack TypeScript, cloud serverless infrastructure, concurrency/idempotency, and open-source engineering.",
+      pdfPath: "/resume-software-engineer.pdf",
+      downloadFilename: "Shavva_Varshith_Reddy_Software_Engineer_Resume.pdf",
+      skills: [
+        { label: "Languages", items: ["Java", "Python", "TypeScript", "JavaScript", "SQL"] },
+        {
+          label: "Backend & Cloud",
+          items: [
+            "Node.js",
+            "Express 5",
+            "FastAPI",
+            "Flask",
+            "REST APIs",
+            "SSE",
+            "AWS Lambda",
+            "API Gateway",
+            "DynamoDB",
+            "S3",
+            "SNS",
+            "Amplify",
+          ],
+        },
+        { label: "Frontend", items: ["React 19", "Vite", "Tailwind CSS", "Zustand", "TanStack Query", "Leaflet Maps"] },
+        {
+          label: "Data & DevOps",
+          items: ["MongoDB", "PostgreSQL (pgvector)", "Redis", "BullMQ", "SQLite", "Docker", "GitHub Actions", "Liquibase", "pytest", "JUnit"],
+        },
+        {
+          label: "Fundamentals",
+          items: ["Data Structures & Algorithms", "Concurrency & Idempotency", "Database Optimization", "Distributed Queues", "System Design"],
+        },
+      ],
+      projectIds: ["aria", "devtrack", "raileta"],
+      achievements: [
+        "NSoC Winter Edition 2026: Ranked #7 Project Kernel (2,445 pts), leading DevTrack with 20+ contributors and 497 PRs.",
+        "Competitive Programming: LeetCode rating 1,850 (top 6.58% globally, 469 solved across 29 contests); Codeforces Pupil (1,209).",
+        "GirlScript Summer of Code 2026: Ranked #434 globally (10,044 pts, 31 merged PRs across 8 repositories).",
+        "Oracle Certified Foundations Associate — Agentic AI (Oracle University, Aug 2026, ID: 330390827AAI26OFA).",
+        "AI & ML with Python — 12-Week Summer Internship & Training, EduVitae Services (Jul 2026, No: EVS/S26-27/691).",
+      ],
+    },
+    {
+      id: "ai-engineer",
+      label: "AI Engineer",
+      shortLabel: "AI / ML",
+      headline: "AI Engineer — Agentic AI, MCP, RAG & LLM Systems",
+      summary:
+        "Focused on autonomous agents, Model Context Protocol (MCP), hybrid retrieval, prompt-injection defense, evaluation harnesses, and multi-provider LLM reliability.",
+      pdfPath: "/resume-ai-engineer.pdf",
+      downloadFilename: "Shavva_Varshith_Reddy_AI_Engineer_Resume.pdf",
+      skills: [
+        { label: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "SQL"] },
+        {
+          label: "AI, Agents & Retrieval",
+          items: [
+            "AI Agents",
+            "Model Context Protocol (MCP / FastMCP)",
+            "RAG",
+            "Hybrid Retrieval",
+            "Prompt-Injection Defense",
+            "LLM Evaluation",
+            "Tool Calling",
+            "Embeddings",
+          ],
+        },
+        {
+          label: "Models, ML & Vector DBs",
+          items: ["Groq (gpt-oss-120b, Whisper)", "NVIDIA Nemotron", "Gemini", "Qdrant", "ChromaDB", "PostgreSQL (pgvector)", "scikit-learn", "ONNX Runtime", "Layout-Aware OCR"],
+        },
+        { label: "Backend & Serving", items: ["FastAPI", "Flask", "Node.js", "Express 5", "REST APIs", "SSE", "Celery", "Redis", "BullMQ", "SQLAlchemy"] },
+        { label: "Infra & Testing", items: ["Docker", "GitHub Actions", "AWS Lambda", "DynamoDB", "Vercel", "Render", "pytest", "Evaluation Harnesses"] },
+      ],
+      projectIds: ["aria", "twiggy-genie", "stratify"],
+      achievements: [
+        "Oracle Certified Foundations Associate — Agentic AI (Oracle University, Aug 2026, ID: 330390827AAI26OFA).",
+        "NSoC Winter Edition 2026: Ranked #7 Project Kernel (2,445 pts), leading DevTrack with 20+ contributors and 497 PRs.",
+        "AI & ML with Python — 12-Week Summer Internship & Training, EduVitae Services (Jul 2026, No: EVS/S26-27/691).",
+        "Competitive Programming: LeetCode rating 1,850 (top 6.58% globally, 469 solved); Codeforces Pupil (1,209).",
+        "GirlScript Summer of Code 2026: Ranked #434 globally (10,044 pts, 31 merged PRs incl. Waggle-mcp #435).",
+      ],
+    },
+  ],
   email: "shavvavarshithreddy@gmail.com",
   socials: [
     {
@@ -312,27 +420,70 @@ export const portfolioData: ProfileData = {
   ],
   experience: [
     {
+      role: "Web Core Member",
+      organization: "GDG on Campus CVR",
+      category: "COMMUNITY LEADERSHIP · CAMPUS TECH",
+      period: "2026 – Present",
+      description:
+        "Core team member for Google Developer Group (GDG) on Campus at CVR College of Engineering, building web experiences and organizing developer events.",
+      engineeringPractices: [
+        "Host hands-on technical workshops and hackathons for student developers across campus.",
+        "Design and conduct competitive coding contests and algorithmic problem-solving rounds.",
+        "Run structured developer bootcamps covering modern web engineering and open-source workflows.",
+      ],
+      points: [
+        "Host hands-on workshops and hackathons for campus developers.",
+        "Conduct coding contests and algorithmic problem-solving rounds.",
+        "Run technical bootcamps covering web development and engineering fundamentals.",
+      ],
+      technologies: ["Web Development", "Workshops", "Hackathons", "Coding Contests", "Bootcamps"],
+      link: {
+        label: "gdg.cvr.ac.in",
+        url: "https://gdg.cvr.ac.in/",
+      },
+    },
+    {
+      role: "Project Kernel & Maintainer — DevTrack",
+      organization: "Nexus Spring of Code (NSoC Winter Edition)",
+      category: "OPEN SOURCE · PROJECT MAINTAINER",
+      period: "Oct 2026 – Dec 2026",
+      distinctionBadge: "RANKED #7 KERNEL",
+      description:
+        "Led DevTrack as Project Kernel during NSoC Winter Edition 2026 (Ranked #7 globally with 2,445 pts), reviewing and merging 517 PRs (497 counted on NSoC) from 19 external contributors.",
+      engineeringPractices: [
+        "Enforced branch CI checks, isolated test suites, and code review workflows across 20 total contributors.",
+        "Triaged and merged 305 bug fixes and 158 features across readiness, DSA, AI, SSE, and security modules.",
+        "Cut MongoDB readiness queries from 33 to 1 (#1042) and simplified infrastructure from Redis/BullMQ to MongoDB (#1041).",
+      ],
+      points: [
+        "Ranked #7 Project Kernel in NSoC Winter Edition 2026 (2,445 pts), managing 19 contributors across 517 merged PRs in DevTrack.",
+        "Enforced branch CI checks, test isolation, and review workflows across 305 fixes and 158 features.",
+        "Cut MongoDB readiness queries from 33 to 1 (#1042) and simplified backend infrastructure to MongoDB (#1041).",
+      ],
+      technologies: ["TypeScript", "React 19", "Node.js", "MongoDB", "GitHub Actions"],
+      link: {
+        label: "DevTrack Repository",
+        url: "https://github.com/VarshithReddy2006/DevTrack",
+      },
+    },
+    {
       role: "Open-Source Contributor",
       organization: "OpenMRS (Healthcare Platform)",
       category: "OPEN SOURCE · HEALTHCARE SOFTWARE",
       period: "Mar 2026 – Apr 2026",
       description:
-        "Contributed to an established open-source healthcare platform, working with existing code, database migration workflows, and collaborative engineering practices.",
-      contributionReferences: ["TRUNK-6276", "TRUNK-6589", "TRUNK-6593"],
+        "Contributed Java backend and database migration improvements to OpenMRS Core across TRUNK-6276, TRUNK-6589, and TRUNK-6593.",
       engineeringPractices: [
-        "Navigated and analyzed an established enterprise Java medical records codebase with strict architectural layering and repository conventions.",
-        "Refactored archiveVoidedObs to utilize bulk SQL operations (INSERT...SELECT, DELETE), eliminating N+1 queries and improving batch archiving throughput.",
-        "Implemented idempotent, retry-safe database operations with NOT EXISTS guards and safe deletion logic to prevent duplicate processing during partial failures.",
-        "Updated database schema migration scripts and changesets aligning with Liquibase versioning workflows.",
-        "Participated in collaborative open-source workflows: issue triage, code review iterations, and automated regression testing with JUnit.",
+        "Refactored archiveVoidedObs to bulk SQL (INSERT...SELECT, DELETE), eliminating N+1 queries during batch archiving.",
+        "Added idempotent, retry-safe NOT EXISTS guards and safe deletion logic to prevent duplicate processing.",
+        "Aligned Liquibase schema changesets and JUnit regression tests with OpenMRS review workflows.",
       ],
       points: [
-        "Contributed production-ready Java backend code to OpenMRS Core, improving database performance, reliability, and data consistency.",
-        "Refactored archiveVoidedObs to use bulk SQL operations (INSERT...SELECT, DELETE), eliminating N+1 queries and improving batch archiving performance.",
-        "Implemented idempotent, retry-safe archiving with NOT EXISTS guards and safe deletion logic, preventing duplicate processing and recovering cleanly from partial failures.",
-        "Addressed contribution tickets TRUNK-6276, TRUNK-6589, and TRUNK-6593 following community code review workflows and Liquibase migrations.",
+        "Refactored archiveVoidedObs to bulk SQL (INSERT...SELECT, DELETE), eliminating N+1 queries.",
+        "Added idempotent, retry-safe NOT EXISTS guards and safe deletion logic to prevent duplicates.",
+        "Aligned Liquibase migrations and JUnit tests across TRUNK-6276, TRUNK-6589, and TRUNK-6593.",
       ],
-      technologies: ["Java", "SQL", "Liquibase", "JUnit", "Git", "Healthcare Systems"],
+      technologies: ["Java", "SQL", "Liquibase", "JUnit"],
       link: {
         label: "openmrs.org",
         url: "https://openmrs.org",
@@ -366,7 +517,7 @@ export const portfolioData: ProfileData = {
   ],
   achievements: [
     "Ranked #7 Project Kernel — NSoC Winter Edition (Nexus Spring of Code) 2026: led DevTrack with 20+ contributors, 497 PRs, and 2,445 pts.",
-    "Top 8.46% globally on LeetCode (contest rating 1,798); solved 400+ Data Structures & Algorithms problems.",
+    "Top 6.58% globally on LeetCode (contest rating 1,850); solved 469 Data Structures & Algorithms problems.",
     "Ranked #434 Globally — GSSoC 2026 (Score: 10,044, 31 merged PRs) | Production Contributor, OpenMRS Core.",
     "Oracle Certified Foundations Associate – Agentic AI, Oracle University, Aug 2026.",
     "AI & ML with Python — 12-Week Summer Internship & Training, EduVitae Services, Jul 2026.",
@@ -476,19 +627,19 @@ export const portfolioData: ProfileData = {
       title: "Competitive Programming & Problem Solving",
       issuer: "LeetCode & Codeforces",
       category: "PRACTICE MILESTONE · DSA",
-      distinctionBadge: "TOP 8.46% GLOBALLY",
+      distinctionBadge: "TOP 6.58% GLOBALLY",
       type: "algorithmic",
       description:
         "Consistent algorithmic problem-solving practice focused on data structures, graph algorithms, dynamic programming, and system optimization.",
       metrics: [
-        { label: "Problems Solved", value: "400+", detail: "LeetCode algorithmic challenges" },
-        { label: "Contest Rating", value: "1,798", detail: "Top 8.46% globally on LeetCode" },
-        { label: "Codeforces", value: "Active", detail: "Regular problem-solving rounds" },
+        { label: "Problems Solved", value: "469", detail: "LeetCode algorithmic challenges" },
+        { label: "Contest Rating", value: "1,850", detail: "Top 6.58% globally on LeetCode" },
+        { label: "Codeforces", value: "1,209", detail: "Pupil rated competitor" },
       ],
       highlights: [
-        "Solved 400+ problems spanning dynamic programming, graphs, trees, arrays, and binary search",
-        "Contest rating of 1,798 on LeetCode, placing in the top 8.46% of global contest participants",
-        "Ongoing competitive problem solving and algorithmic analysis on Codeforces",
+        "Solved 469 problems across 29 contests spanning dynamic programming, graphs, trees, arrays, and binary search",
+        "Contest rating of 1,850 on LeetCode, placing in the top 6.58% of global contest participants",
+        "Codeforces Pupil (rating 1,209) with ongoing competitive problem-solving rounds",
       ],
       tags: ["Data Structures", "Algorithms", "LeetCode", "Codeforces"],
       links: [

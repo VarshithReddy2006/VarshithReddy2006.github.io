@@ -60,10 +60,49 @@
       linear-gradient(to right, rgba(227, 224, 217, 0.4) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(227, 224, 217, 0.4) 1px, transparent 1px);
   }
+
+  .hero-arch-grid {
+    background-size: 38px 38px;
+    background-image:
+      linear-gradient(to right, rgba(120, 149, 178, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 149, 178, 0.14) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 55% 45%, black 35%, transparent 85%);
+    mask-image: radial-gradient(ellipse 80% 75% at 55% 45%, black 35%, transparent 85%);
+  }
+
+  /* Subtle print-stock film grain overlay (GPU-friendly fixed SVG data URI) */
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee-wrap:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

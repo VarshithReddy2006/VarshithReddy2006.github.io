@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { EASE_EDITORIAL } from './lib/motion';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { TechMarquee } from './components/TechMarquee';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { AchievementsSection } from './components/AchievementsSection';
+import { StatsStrip } from './components/StatsStrip';
 import { ProjectDetailView } from './components/ProjectDetailView';
 import { Footer } from './components/Footer';
 import { ContactModal } from './components/ContactModal';
@@ -33,6 +36,13 @@ export const App: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [mousePosition, setMousePosition] = useState({ x: -1000, y: -1000 });
   const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const ringProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Track mouse coordinates for ambient desktop spotlight and scroll position for Back-to-Top
   useEffect(() => {
@@ -77,7 +87,7 @@ export const App: React.FC = () => {
   const handleSelectProject = (id: string) => {
     window.location.hash = `#project/${id}`;
     setActiveProjectId(id);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleBackToProjects = () => {
@@ -105,6 +115,12 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F3EE] text-[#202124] relative selection:bg-[#7895B2]/20">
+      {/* Subtle Print-Stock Film Grain Texture (desktop & mobile safe, zero interaction) */}
+      <div
+        className="pointer-events-none fixed inset-0 z-50 film-grain opacity-[0.028]"
+        aria-hidden="true"
+      />
+
       {/* Cinematic Ambient Mouse Spotlight (desktop only, pointer-events-none) */}
       {!shouldReduceMotion && (
         <div
@@ -131,18 +147,16 @@ export const App: React.FC = () => {
               key={`project-${activeProject.id}`}
               initial={{
                 opacity: 0,
-                y: shouldReduceMotion ? 0 : 16,
-                filter: shouldReduceMotion ? 'none' : 'blur(4px)',
+                y: shouldReduceMotion ? 0 : 18,
               }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{
                 opacity: 0,
-                y: shouldReduceMotion ? 0 : -16,
-                filter: shouldReduceMotion ? 'none' : 'blur(4px)',
+                y: shouldReduceMotion ? 0 : -14,
               }}
               transition={{
-                duration: shouldReduceMotion ? 0.01 : 0.36,
-                ease: [0.22, 1, 0.36, 1],
+                duration: shouldReduceMotion ? 0.01 : 0.34,
+                ease: EASE_EDITORIAL,
               }}
             >
               <ProjectDetailView
@@ -157,27 +171,23 @@ export const App: React.FC = () => {
               key="main-portfolio-feed"
               initial={{
                 opacity: 0,
-                y: shouldReduceMotion ? 0 : 16,
-                filter: shouldReduceMotion ? 'none' : 'blur(4px)',
+                y: shouldReduceMotion ? 0 : 14,
               }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                filter: 'blur(0px)',
-                transitionEnd: { filter: 'none' },
-              }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{
                 opacity: 0,
-                y: shouldReduceMotion ? 0 : -16,
-                filter: shouldReduceMotion ? 'none' : 'blur(4px)',
+                y: shouldReduceMotion ? 0 : -14,
               }}
               transition={{
-                duration: shouldReduceMotion ? 0.01 : 0.36,
-                ease: [0.22, 1, 0.36, 1],
+                duration: shouldReduceMotion ? 0.01 : 0.34,
+                ease: EASE_EDITORIAL,
               }}
             >
               {/* Editorial Hero Section */}
               <Hero onOpenResume={() => setIsResumeOpen(true)} />
+
+              {/* Infinite Tech & Recognition Marquee */}
+              <TechMarquee />
 
               {/* About & Engineering Philosophy Section with Compact Skills */}
               <AboutSection
@@ -196,6 +206,9 @@ export const App: React.FC = () => {
 
               {/* Direct Contact & Collaboration Section */}
               <ContactSection />
+
+              {/* Oversized KPI Stat Strip */}
+              <StatsStrip />
             </motion.div>
           )}
         </AnimatePresence>
@@ -207,7 +220,7 @@ export const App: React.FC = () => {
         onOpenResume={() => setIsResumeOpen(true)}
       />
 
-      {/* Floating Cinematic Back-to-Top Button */}
+      {/* Floating Circular Scroll-Progress Back-to-Top Button */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
@@ -216,12 +229,38 @@ export const App: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 12 }}
             whileHover={{ scale: 1.08, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.94 }}
             onClick={handleScrollToTop}
             aria-label="Scroll back to top"
-            className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#202124]/90 text-[#F5F3EE] backdrop-blur-md border border-[#E3E0D9]/50 shadow-xl hover:bg-[#202124] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124] group"
+            className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#202124]/95 text-[#F5F3EE] backdrop-blur-md shadow-xl hover:bg-[#202124] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124] flex items-center justify-center group"
           >
-            <ArrowUp className="w-4 h-4 text-[#F5F3EE] group-hover:-translate-y-0.5 transition-transform" />
+            <svg
+              className="absolute inset-0 w-11 h-11 -rotate-90 pointer-events-none"
+              viewBox="0 0 44 44"
+              aria-hidden="true"
+            >
+              <circle
+                cx="22"
+                cy="22"
+                r="19.5"
+                fill="none"
+                stroke="rgba(255,255,255,0.16)"
+                strokeWidth="2"
+              />
+              {!shouldReduceMotion && (
+                <motion.circle
+                  cx="22"
+                  cy="22"
+                  r="19.5"
+                  fill="none"
+                  stroke="#B9C9D8"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  style={{ pathLength: ringProgress }}
+                />
+              )}
+            </svg>
+            <ArrowUp className="w-4 h-4 text-[#F5F3EE] group-hover:-translate-y-0.5 transition-transform relative z-10" />
           </motion.button>
         )}
       </AnimatePresence>

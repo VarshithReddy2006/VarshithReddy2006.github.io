@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import {
   GitPullRequest,
   CheckCircle2,
@@ -10,10 +10,21 @@ import {
   Tag,
 } from 'lucide-react';
 import { portfolioData, ExperienceItem } from '../data/portfolioData';
+import { SpotlightCard, EASE_EDITORIAL } from '../lib/motion';
 
 export const ExperienceSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const { experience } = portfolioData;
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 78%', 'end 62%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   return (
     <section
@@ -76,12 +87,20 @@ export const ExperienceSection: React.FC = () => {
         {/* ========================================================= */}
         {/* Timeline Stream                                           */}
         {/* ========================================================= */}
-        <div className="relative">
-          {/* Vertical Timeline Guide Line */}
+        <div ref={timelineRef} className="relative">
+          {/* Vertical Timeline Base Guide Line */}
           <div
             className="hidden sm:block absolute left-6 lg:left-8 top-3 bottom-8 w-px bg-[#E3E0D9]"
             aria-hidden="true"
           />
+          {/* Scroll-Drawn Active Steel-Blue Timeline Rail */}
+          {!shouldReduceMotion && (
+            <motion.div
+              style={{ scaleY: lineScaleY }}
+              className="hidden sm:block absolute left-6 lg:left-8 top-3 bottom-8 w-[2px] -ml-[0.5px] bg-gradient-to-b from-[#4B6B94] via-[#7895B2] to-[#B9C9D8] origin-top will-change-transform"
+              aria-hidden="true"
+            />
+          )}
 
           <div className="space-y-12 sm:space-y-14">
             {experience.map((item: ExperienceItem, idx: number) => {
@@ -110,13 +129,15 @@ export const ExperienceSection: React.FC = () => {
 
                   {/* Experience Card */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? {} : { y: -4, transition: { duration: 0.22, ease: 'easeOut' } }}
-                    className={`bg-white border rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 shadow-editorial transition-all duration-300 hover:shadow-2xl ${
-                      isFirst
-                        ? 'border-[#202124]/30 ring-1 ring-[#202124]/5 hover:border-[#202124]/60'
-                        : 'border-[#E3E0D9] hover:border-[#7895B2]/70'
-                    }`}
+                    whileHover={shouldReduceMotion ? {} : { y: -4, transition: { duration: 0.24, ease: EASE_EDITORIAL } }}
                   >
+                    <SpotlightCard
+                      className={`bg-white border rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 shadow-editorial transition-all duration-300 hover:shadow-2xl ${
+                        isFirst
+                          ? 'border-[#202124]/30 ring-1 ring-[#202124]/5 hover:border-[#202124]/60'
+                          : 'border-[#E3E0D9] hover:border-[#7895B2]/70'
+                      }`}
+                    >
                     {/* Top Row: Category, Timeline Period & Distinction Badge */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E3E0D9]">
                       <div className="flex flex-wrap items-center gap-2">
@@ -228,6 +249,7 @@ export const ExperienceSection: React.FC = () => {
                         </div>
                       </div>
                     )}
+                    </SpotlightCard>
                   </motion.div>
                 </motion.article>
               );

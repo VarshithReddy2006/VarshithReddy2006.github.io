@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Download,
@@ -12,12 +12,19 @@ import {
   Phone,
   Mail,
   CheckCircle2,
+  Cpu,
+  Terminal,
 } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { portfolioData, ResumeVariant } from '../data/portfolioData';
 
 export const ResumeSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const { education, skills, experience, achievements, projects } = portfolioData;
+  const [activeTrack, setActiveTrack] = useState<ResumeVariant['id']>('software-engineer');
+  const { education, experience, projects, resumes } = portfolioData;
+  const activeResume = resumes.find((r) => r.id === activeTrack) || resumes[0];
+  const tailoredProjects = activeResume.projectIds
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <section
@@ -43,19 +50,39 @@ export const ResumeSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Download & Open Actions */}
+          {/* Track Switcher & Download Actions */}
           <div className="flex flex-wrap items-center gap-3">
+            {resumes.map((resume) => {
+              const isActive = resume.id === activeTrack;
+              const Icon = resume.id === 'ai-engineer' ? Cpu : Terminal;
+              return (
+                <button
+                  key={resume.id}
+                  type="button"
+                  onClick={() => setActiveTrack(resume.id)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all border ${
+                    isActive
+                      ? 'bg-[#202124] text-[#F5F3EE] border-[#202124] shadow-sm'
+                      : 'bg-white text-[#202124] border-[#E3E0D9] hover:border-[#7895B2]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{resume.label}</span>
+                </button>
+              );
+            })}
+
             <a
-              href={portfolioData.resumePath}
-              download="Shavva_Varshith_Reddy_Resume.pdf"
+              href={activeResume.pdfPath}
+              download={activeResume.downloadFilename}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#202124] text-[#F5F3EE] text-xs font-medium uppercase tracking-wider hover:bg-[#3C4043] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124]"
             >
               <Download className="w-4 h-4" />
-              <span>Download PDF (93 KB)</span>
+              <span>Download {activeResume.shortLabel} PDF</span>
             </a>
 
             <a
-              href={portfolioData.resumePath}
+              href={activeResume.pdfPath}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E0D9] text-[#202124] text-xs font-medium uppercase tracking-wider hover:border-[#202124] hover:bg-[#FAF9F6] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124]"
@@ -82,7 +109,7 @@ export const ResumeSection: React.FC = () => {
                   {portfolioData.name}
                 </h3>
                 <p className="text-xs sm:text-sm font-mono text-[#7895B2] font-semibold uppercase tracking-wider mt-1">
-                  {portfolioData.role}
+                  {activeResume.headline}
                 </p>
               </div>
 
@@ -161,70 +188,27 @@ export const ResumeSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
-              <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E3E0D9]">
-                <strong className="font-mono text-[11px] uppercase tracking-wider text-[#737780] block mb-1">
-                  Languages:
-                </strong>
-                <div className="flex flex-wrap gap-1.5">
-                  {skills.languages.map((item) => (
-                    <span key={item} className="px-2 py-0.5 rounded bg-white border border-[#E3E0D9] text-[#202124]">
-                      {item}
-                    </span>
-                  ))}
+              {activeResume.skills.map((row, rIdx) => (
+                <div
+                  key={row.label}
+                  className={`p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E3E0D9] ${
+                    rIdx === activeResume.skills.length - 1 && activeResume.skills.length % 2 === 1
+                      ? 'md:col-span-2'
+                      : ''
+                  }`}
+                >
+                  <strong className="font-mono text-[11px] uppercase tracking-wider text-[#737780] block mb-1">
+                    {row.label}:
+                  </strong>
+                  <div className="flex flex-wrap gap-1.5">
+                    {row.items.map((item) => (
+                      <span key={item} className="px-2 py-0.5 rounded bg-white border border-[#E3E0D9] text-[#202124]">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E3E0D9]">
-                <strong className="font-mono text-[11px] uppercase tracking-wider text-[#737780] block mb-1">
-                  Backend & Systems:
-                </strong>
-                <div className="flex flex-wrap gap-1.5">
-                  {skills.backend.map((item) => (
-                    <span key={item} className="px-2 py-0.5 rounded bg-white border border-[#E3E0D9] text-[#202124]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E3E0D9]">
-                <strong className="font-mono text-[11px] uppercase tracking-wider text-[#737780] block mb-1">
-                  Frontend Development:
-                </strong>
-                <div className="flex flex-wrap gap-1.5">
-                  {skills.frontend.map((item) => (
-                    <span key={item} className="px-2 py-0.5 rounded bg-white border border-[#E3E0D9] text-[#202124]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E3E0D9]">
-                <strong className="font-mono text-[11px] uppercase tracking-wider text-[#737780] block mb-1">
-                  Databases:
-                </strong>
-                <div className="flex flex-wrap gap-1.5">
-                  {skills.databases.map((item) => (
-                    <span key={item} className="px-2 py-0.5 rounded bg-white border border-[#E3E0D9] text-[#202124]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E3E0D9] md:col-span-2">
-                <strong className="font-mono text-[11px] uppercase tracking-wider text-[#737780] block mb-1">
-                  Tools, Platforms & Core CS:
-                </strong>
-                <div className="flex flex-wrap gap-1.5">
-                  {[...skills.tools, ...skills.coreCS].map((item) => (
-                    <span key={item} className="px-2 py-0.5 rounded bg-white border border-[#E3E0D9] text-[#202124]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -267,7 +251,7 @@ export const ResumeSection: React.FC = () => {
             </div>
 
             <div className="space-y-6">
-              {projects.filter(p => p.id !== 'stratify').map((proj) => (
+              {tailoredProjects.map((proj) => (
                 <div key={proj.id} className="space-y-2">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                     <div className="flex items-center gap-2">
@@ -320,7 +304,7 @@ export const ResumeSection: React.FC = () => {
             </div>
 
             <ul className="space-y-2 text-xs sm:text-sm text-[#202124]/90">
-              {achievements.map((item, aIdx) => (
+              {activeResume.achievements.map((item, aIdx) => (
                 <li key={aIdx} className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{item}</span>

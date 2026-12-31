@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles, Layers } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { ProjectCard } from './ProjectCard';
+import { SystemsExplorer } from './SystemsExplorer';
 
 interface FeaturedProjectsProps {
   onSelectProject?: (id: string) => void;
@@ -58,17 +58,8 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
           </motion.div>
         </div>
 
-        {/* Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {portfolioData.projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              onSelect={onSelectProject}
-            />
-          ))}
-        </div>
+        {/* Unified Interactive Systems Explorer & Project Card */}
+        <SystemsExplorer onSelectProject={onSelectProject} />
 
         {/* Section Footer */}
         <div className="mt-16 pt-8 border-t border-[#E3E0D9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#737780]">

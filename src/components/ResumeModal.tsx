@@ -12,22 +12,41 @@ import {
   Trophy,
   CheckCircle2,
   Eye,
+  Cpu,
+  Terminal,
 } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { portfolioData, ResumeVariant } from '../data/portfolioData';
 
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialTrack?: ResumeVariant['id'];
 }
 
-export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+export const ResumeModal: React.FC<ResumeModalProps> = ({
+  isOpen,
+  onClose,
+  initialTrack = 'software-engineer',
+}) => {
+  const [activeTrack, setActiveTrack] = useState<ResumeVariant['id']>(initialTrack);
   const [activeTab, setActiveTab] = useState<'pdf' | 'text'>('pdf');
   const [mounted, setMounted] = useState(false);
-  const { education, skills, experience, achievements, projects } = portfolioData;
+  const { education, experience, projects, resumes } = portfolioData;
+
+  const activeResume = resumes.find((r) => r.id === activeTrack) || resumes[0];
+  const tailoredProjects = activeResume.projectIds
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveTrack(initialTrack);
+    }
+  }, [isOpen, initialTrack]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -77,27 +96,70 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             className="relative w-full max-w-4xl bg-[#FAF9F6] border border-[#E3E0D9] rounded-2xl sm:rounded-3xl shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#E3E0D9] bg-white">
+            <div className="flex items-start justify-between p-4 sm:p-6 border-b border-[#E3E0D9] bg-white gap-4">
               <div>
                 <span className="text-[11px] font-mono tracking-widest uppercase text-[#737780]">
-                  Official Curriculum Vitae
+                  Role-Tailored Resumes &bull; 2 Tracks
                 </span>
                 <h3 id="resume-modal-title" className="text-xl sm:text-2xl font-serif font-medium text-[#202124] mt-0.5">
-                  {portfolioData.name} — Resume
+                  {portfolioData.name} &mdash; {activeResume.label}
                 </h3>
+                <p className="text-xs text-[#737780] mt-1 font-sans">
+                  {activeResume.summary}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="p-2 -mr-2 text-[#737780] hover:text-[#202124] rounded-lg hover:bg-[#E3E0D9]/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124]"
+                className="p-2 -mr-2 text-[#737780] hover:text-[#202124] rounded-lg hover:bg-[#E3E0D9]/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202124] flex-shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
+            {/* Track Switcher Bar: Software Engineer vs AI Engineer */}
+            <div className="px-4 sm:px-6 pt-3 pb-2 bg-[#FAF9F6] border-b border-[#E3E0D9]/80">
+              <div
+                className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                role="tablist"
+                aria-label="Select resume track"
+              >
+                {resumes.map((resume) => {
+                  const isActive = resume.id === activeTrack;
+                  const Icon = resume.id === 'ai-engineer' ? Cpu : Terminal;
+                  return (
+                    <button
+                      key={resume.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTrack(resume.id)}
+                      className={`flex items-center gap-3 px-4 py-2.5 rounded-xl border text-left transition-all ${
+                        isActive
+                          ? 'bg-[#202124] text-[#F5F3EE] border-[#202124] shadow-sm'
+                          : 'bg-white text-[#202124] border-[#E3E0D9] hover:border-[#7895B2]'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[#B9C9D8]' : 'text-[#7895B2]'}`} />
+                      <div className="min-w-0">
+                        <span className="text-xs font-mono uppercase tracking-wider font-semibold block">
+                          {resume.label}
+                        </span>
+                        <span className={`text-[11px] font-sans block truncate ${isActive ? 'text-[#F5F3EE]/80' : 'text-[#737780]'}`}>
+                          {resume.id === 'software-engineer'
+                            ? 'Backend, Full-Stack & AWS Serverless'
+                            : 'Agentic AI, MCP, RAG & LLM Systems'}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Sub-header Tabs & Quick Action Bar */}
-            <div className="px-4 sm:px-6 py-3 bg-[#F5F3EE] border-b border-[#E3E0D9] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-2.5 bg-[#F5F3EE] border-b border-[#E3E0D9] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -127,7 +189,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
               <div className="flex items-center gap-2">
                 <a
-                  href={portfolioData.resumePath}
+                  href={activeResume.pdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-[#E3E0D9] text-[#202124] hover:border-[#7895B2] hover:text-[#7895B2] transition-colors shadow-2xs"
@@ -138,12 +200,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </a>
 
                 <a
-                  href={portfolioData.resumePath}
-                  download="Shavva_Varshith_Reddy_Resume.pdf"
+                  href={activeResume.pdfPath}
+                  download={activeResume.downloadFilename}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#202124] text-[#F5F3EE] hover:bg-[#3C4043] transition-colors shadow-sm"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
+                  <span>Download {activeResume.shortLabel} PDF</span>
                 </a>
               </div>
             </div>
@@ -151,27 +213,26 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             {/* Scrollable Content Body */}
             <div className="p-3 sm:p-6 overflow-y-auto flex-1 text-[#202124]">
               {activeTab === 'pdf' ? (
-                /* PDF Interactive Document View */
                 <div className="space-y-3">
-                  <div className="relative w-full h-[62vh] sm:h-[70vh] rounded-xl overflow-hidden border border-[#E3E0D9] bg-white shadow-sm flex flex-col">
+                  <div className="relative w-full h-[58vh] sm:h-[64vh] rounded-xl overflow-hidden border border-[#E3E0D9] bg-white shadow-sm flex flex-col">
                     <iframe
-                      src={`${portfolioData.resumePath}#toolbar=0&navpanes=0`}
+                      key={activeResume.id}
+                      src={`${activeResume.pdfPath}#toolbar=0&navpanes=0`}
                       className="w-full h-full border-none"
-                      title={`${portfolioData.name} Resume Document`}
+                      title={`${portfolioData.name} ${activeResume.label} Resume`}
                     />
                   </div>
 
-                  {/* Fallback notification & direct open options */}
                   <div className="p-3 rounded-lg bg-white border border-[#E3E0D9] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#737780]">
                     <div className="flex items-center gap-2">
                       <FileText className="w-4 h-4 text-[#7895B2] flex-shrink-0" />
                       <span>
-                        Displaying verified resume document (<code className="font-mono text-[#202124]">Shavva_Varshith_Reddy_Resume.pdf</code>).
+                        Displaying <code className="font-mono text-[#202124]">{activeResume.downloadFilename}</code> (1 page, ATS-friendly).
                       </span>
                     </div>
                     <div className="flex items-center gap-3 font-mono text-[11px]">
                       <a
-                        href={portfolioData.resumePath}
+                        href={activeResume.pdfPath}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#4B6B94] hover:underline flex items-center gap-1"
@@ -190,13 +251,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   </div>
                 </div>
               ) : (
-                /* Structured Text Resume */
                 <div className="space-y-6 bg-white p-5 sm:p-8 rounded-xl border border-[#E3E0D9] shadow-sm text-xs sm:text-sm">
                   {/* Top Contact Row */}
                   <div className="border-b border-[#E3E0D9] pb-4">
                     <h4 className="text-xl sm:text-2xl font-serif font-bold text-[#202124]">
                       {portfolioData.name}
                     </h4>
+                    <p className="text-xs font-mono text-[#7895B2] font-semibold mt-0.5">
+                      {activeResume.headline}
+                    </p>
                     <p className="text-xs font-mono text-[#737780] mt-1">
                       {portfolioData.location} &bull; {portfolioData.phone} &bull; {portfolioData.email}
                     </p>
@@ -208,64 +271,65 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       <GraduationCap className="w-3.5 h-3.5" />
                       <span>Education</span>
                     </div>
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex justify-between items-baseline gap-2">
                       <strong className="text-xs sm:text-sm font-semibold">{education.institution}</strong>
-                      <span className="text-[11px] font-mono text-[#737780]">{education.duration}</span>
+                      <span className="text-[11px] font-mono text-[#737780]">Jul 2024 &ndash; Expected May 2028</span>
                     </div>
                     <p className="text-xs text-[#737780] mt-0.5">
                       {education.degree} &bull; CGPA: <strong className="text-[#202124]">{education.cgpa}</strong>
                     </p>
                   </div>
 
-                  {/* Technical Skills */}
+                  {/* Tailored Technical Skills */}
                   <div>
                     <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-bold text-[#7895B2] mb-2">
                       <Code2 className="w-3.5 h-3.5" />
-                      <span>Technical Skills</span>
+                      <span>Technical Skills ({activeResume.label})</span>
                     </div>
                     <div className="space-y-1 text-xs">
-                      <p><strong className="font-mono text-[#737780]">Languages:</strong> {skills.languages.join(', ')}</p>
-                      <p><strong className="font-mono text-[#737780]">Frontend:</strong> {skills.frontend.join(', ')}</p>
-                      <p><strong className="font-mono text-[#737780]">Backend:</strong> {skills.backend.join(', ')}</p>
-                      <p><strong className="font-mono text-[#737780]">Databases:</strong> {skills.databases.join(', ')}</p>
-                      <p><strong className="font-mono text-[#737780]">Tools:</strong> {skills.tools.join(', ')}</p>
-                      <p><strong className="font-mono text-[#737780]">Core CS:</strong> {skills.coreCS.join(', ')}</p>
+                      {activeResume.skills.map((row) => (
+                        <p key={row.label}>
+                          <strong className="font-mono text-[#737780]">{row.label}:</strong>{' '}
+                          {row.items.join(', ')}
+                        </p>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Experience */}
-                  <div>
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-bold text-[#7895B2] mb-2">
-                      <Briefcase className="w-3.5 h-3.5" />
-                      <span>Experience</span>
-                    </div>
-                    {experience.map((exp, idx) => (
-                      <div key={idx} className="space-y-1 mb-3">
-                        <div className="flex justify-between items-baseline">
-                          <strong className="text-xs font-semibold">{exp.organization} &mdash; {exp.role}</strong>
-                          <span className="text-[11px] font-mono text-[#737780]">{exp.period}</span>
-                        </div>
-                        <ul className="list-disc pl-4 space-y-1 text-xs text-[#737780]">
-                          {exp.points.map((pt, pIdx) => (
-                            <li key={pIdx} className="leading-relaxed">{pt}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Key Projects */}
+                  {/* Tailored Projects */}
                   <div>
                     <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-bold text-[#7895B2] mb-2">
                       <FileText className="w-3.5 h-3.5" />
-                      <span>Projects</span>
+                      <span>Selected Projects ({activeResume.label} Track)</span>
                     </div>
                     <div className="space-y-3">
-                      {projects.filter(p => p.id !== 'stratify').map((proj) => (
+                      {tailoredProjects.map((proj) => (
                         <div key={proj.id} className="space-y-1">
-                          <div className="flex justify-between items-baseline">
-                            <strong className="text-xs font-semibold">{proj.title}</strong>
-                            <span className="text-[11px] font-mono text-[#737780]">{proj.timeline}</span>
+                          <div className="flex justify-between items-baseline gap-2">
+                            <div className="flex items-center gap-2">
+                              <strong className="text-xs font-semibold">{proj.title}</strong>
+                              {proj.links?.github && (
+                                <a
+                                  href={proj.links.github}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[11px] font-mono text-[#4B6B94] hover:underline"
+                                >
+                                  GitHub
+                                </a>
+                              )}
+                              {proj.links?.live && (
+                                <a
+                                  href={proj.links.live}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[11px] font-mono text-[#4B6B94] hover:underline"
+                                >
+                                  Live
+                                </a>
+                              )}
+                            </div>
+                            <span className="text-[11px] font-mono text-[#737780] flex-shrink-0">{proj.timeline}</span>
                           </div>
                           <ul className="list-disc pl-4 space-y-0.5 text-xs text-[#737780]">
                             {proj.highlights.map((h, hIdx) => (
@@ -280,14 +344,35 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                     </div>
                   </div>
 
+                  {/* Open Source & Experience */}
+                  <div>
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-bold text-[#7895B2] mb-2">
+                      <Briefcase className="w-3.5 h-3.5" />
+                      <span>Open Source &amp; Experience</span>
+                    </div>
+                    {experience.map((exp, idx) => (
+                      <div key={idx} className="space-y-1 mb-3">
+                        <div className="flex justify-between items-baseline gap-2">
+                          <strong className="text-xs font-semibold">{exp.organization} &mdash; {exp.role}</strong>
+                          <span className="text-[11px] font-mono text-[#737780] flex-shrink-0">{exp.period}</span>
+                        </div>
+                        <ul className="list-disc pl-4 space-y-1 text-xs text-[#737780]">
+                          {exp.points.map((pt, pIdx) => (
+                            <li key={pIdx} className="leading-relaxed">{pt}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
                   {/* Achievements */}
                   <div>
                     <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-bold text-[#7895B2] mb-2">
                       <Trophy className="w-3.5 h-3.5" />
-                      <span>Achievements & Certifications</span>
+                      <span>Achievements &amp; Certifications</span>
                     </div>
                     <ul className="space-y-1 text-xs text-[#202124]">
-                      {achievements.map((item, idx) => (
+                      {activeResume.achievements.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -300,12 +385,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             {/* Footer */}
-            <div className="p-4 border-t border-[#E3E0D9] bg-[#FAF9F6] flex items-center justify-between text-xs text-[#737780]">
-              <span className="font-mono">Shavva Varshith Reddy &bull; B.Tech CSE</span>
+            <div className="p-3.5 sm:p-4 border-t border-[#E3E0D9] bg-[#FAF9F6] flex items-center justify-between text-xs text-[#737780] gap-3">
+              <span className="font-mono truncate">
+                {portfolioData.name} &bull; {activeResume.label} Resume
+              </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E3E0D9] font-medium text-[#202124] hover:bg-[#E3E0D9]/50 transition-colors"
+                className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E3E0D9] font-medium text-[#202124] hover:bg-[#E3E0D9]/50 transition-colors flex-shrink-0"
               >
                 Close
               </button>

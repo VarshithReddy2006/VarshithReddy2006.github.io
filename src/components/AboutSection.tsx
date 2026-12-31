@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   Code2,
   Layout,
@@ -46,6 +46,12 @@ const getCategoryIcon = (iconName: string) => {
 export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
   const shouldReduceMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: aboutScroll } = useScroll({
+    target: portraitWrapRef,
+    offset: ['start end', 'end start'],
+  });
+  const aboutPortraitY = useTransform(aboutScroll, [0, 1], [24, -24]);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -170,13 +176,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
             </motion.div>
           </div>
 
-          {/* Right Column: Editorial Photograph (5 cols) */}
+          {/* Right Column: Editorial Photograph with scroll parallax (5 cols) */}
           <motion.div
+            ref={portraitWrapRef}
             initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.98, y: shouldReduceMotion ? 0 : 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, delay: 0.1 }}
-            className="lg:col-span-5"
+            style={shouldReduceMotion ? undefined : { y: aboutPortraitY }}
+            className="lg:col-span-5 will-change-transform"
           >
             <div className="relative w-full max-w-sm sm:max-w-md mx-auto lg:max-w-none">
               {/* Soft background breathing glow */}
